@@ -1,0 +1,33 @@
+# Copyright 2026 The Agent Substrate Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Copy into <consuming-repo>/.github/workflows/owners-review-trigger.yaml.
+# Cherry-pick this file to active release-* branches alongside automation-nudge.yaml,
+# because pull_request_review loads from refs/pull/N/merge.
+#
+# 0-runner trigger: skips before runner allocation and emits workflow_run so
+# automation-nudge.yaml can dispatch reconcile to automation-runner.
+name: owners-review-trigger
+on:
+  pull_request_review:
+    types: [submitted, dismissed]
+
+permissions: {}
+
+jobs:
+  trigger:
+    if: false
+    runs-on: ubuntu-latest
+    steps:
+      - run: "true"
