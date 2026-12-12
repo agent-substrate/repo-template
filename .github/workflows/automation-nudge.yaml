@@ -13,6 +13,8 @@
 # limitations under the License.
 
 # Copy to .github/workflows/automation-nudge.yaml on the default branch and active release-* branches.
+# Deploy updated owners-review-trigger.yaml to all managed branches before enabling the
+# owners-review-trigger conclusion check below.
 name: automation-nudge
 on:
   pull_request_target:
@@ -26,7 +28,11 @@ on:
     types: [created]
   push:
     branches: [main]
-    paths: ['**/OWNERS']
+    paths:
+      - '**/OWNERS'
+      - '!**/vendor/*/OWNERS'
+      - '!**/vendor/*/**/OWNERS'
+      - '!**/node_modules/**/OWNERS'
 
 permissions: {}
 
@@ -44,7 +50,9 @@ jobs:
         (github.event_name == 'workflow_run' &&
          ((github.event.workflow_run.name == 'owners-review-trigger' &&
            github.event.workflow_run.path == '.github/workflows/owners-review-trigger.yaml' &&
-           github.event.workflow_run.event == 'pull_request_review') ||
+           github.event.workflow_run.event == 'pull_request_review' &&
+           (github.event.workflow_run.conclusion == 'success' ||
+            github.event.workflow_run.conclusion == 'action_required')) ||
           (github.event.workflow_run.name == 'pr-workflow' &&
            github.event.workflow_run.path == '.github/workflows/pr-workflow.yaml' &&
            github.event.workflow_run.event == 'pull_request' &&
@@ -53,6 +61,7 @@ jobs:
          github.event.action == 'created' &&
          github.event.issue.pull_request != null &&
          !endsWith(github.actor, '[bot]') &&
+         contains(fromJson('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
          contains(github.event.comment.body, '/enqueue'))))
     uses: agent-substrate/github-automation/.github/workflows/nudge.yaml@v1
     with:

@@ -37,6 +37,7 @@ jobs:
       github.actor != 'substrate-owners-bot[bot]' &&
       github.actor != 'substrate-merge-bot[bot]' &&
       !endsWith(github.actor, '[bot]') &&
+      contains(fromJson('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
       (contains(github.event.comment.body, '/retest') ||
        contains(github.event.comment.body, '/ok-to-test'))
     uses: agent-substrate/github-automation/.github/workflows/retest.yaml@v1
