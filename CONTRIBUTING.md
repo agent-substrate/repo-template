@@ -48,6 +48,9 @@ All submissions, including submissions by project members, require review. We
 use [GitHub pull requests](https://docs.github.com/articles/about-pull-requests)
 for this purpose.
 
+See the [PR automation guide](https://github.com/agent-substrate/github-automation/blob/main/docs/using.md)
+for how `OWNERS` approvals, the merge queue, and PR comment commands work.
+
 All code changes should be accompanied by tests. We will not merge code that
 does not have tests, and we will not merge code that causes tests to fail.
 
