@@ -1,0 +1,40 @@
+# Copyright 2026 The Agent Substrate Authors
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+# Copy into <consuming-repo>/.github/workflows/label.yaml. Pin to v1 (or a
+# 40-character commit SHA if sha_pinning_required is enabled on the repo).
+# issue_comment always runs from the default branch and covers both issues and PRs.
+name: label
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  label:
+    # omit concurrency so rapid commands on one issue/PR are not dropped; handlers read live state.
+    if: >-
+      github.actor != 'substrate-owners-bot[bot]' &&
+      github.actor != 'substrate-merge-bot[bot]' &&
+      !endsWith(github.actor, '[bot]') &&
+      contains(fromJson('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
+      (contains(github.event.comment.body, '/label ') ||
+       contains(github.event.comment.body, '/remove-label '))
+    uses: agent-substrate/github-automation/.github/workflows/label.yaml@v1
+    with:
+      automation_ref: v1
