@@ -62,7 +62,8 @@ jobs:
          github.event.issue.pull_request != null &&
          !endsWith(github.actor, '[bot]') &&
          contains(fromJson('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association) &&
-         contains(github.event.comment.body, '/enqueue'))))
+         (contains(github.event.comment.body, '/enqueue') ||
+          contains(github.event.comment.body, '/hold')))))
     uses: agent-substrate/github-automation/.github/workflows/nudge.yaml@v1
     with:
       ci_workflows: .github/workflows/pr-workflow.yaml
